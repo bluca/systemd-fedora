@@ -85,7 +85,7 @@ Url:            https://systemd.io
 # But don't do that on OBS, otherwise the version subst fails, and will be
 # like 257-123-gabcd257.1 instead of 257-123-gabcd
 %if %{without obs}
-Version:        %{?version_override}%{!?version_override:262.2}
+Version:        %{?version_override}%{!?version_override:263~rc1}
 %else
 Version:        %{?version_override}%{!?version_override:%(cat meson.version)}
 %endif
@@ -161,18 +161,17 @@ Patch:          30846.patch
 # We can drop this after SELinux policy is updated to handle the transition.
 Patch:          0001-core-create-userdb-root-directory-with-correct-label.patch
 
-# Workaround for https://bugzilla.redhat.com/show_bug.cgi?id=2415701
-Patch:          0002-machined-continue-without-resolve.hook-socket.patch
-
 %endif
 
 %ifarch %{ix86} x86_64 aarch64 riscv64 loongarch64
 %global want_bootloader 1
 %endif
 
+BuildRequires:  bindgen-cli
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  clang
+BuildRequires:  rustc
 BuildRequires:  coreutils
 BuildRequires:  rpmdevtools
 BuildRequires:  libmount-devel
