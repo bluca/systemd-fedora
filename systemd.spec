@@ -7,6 +7,17 @@
 %global system_unit_dir %{pkgdir}/system
 %global user_unit_dir %{pkgdir}/user
 
+# Build from git main
+%bcond upstream  0
+
+# Build with OBS-specific quirks
+%bcond obs       0
+
+# SUSE does not define __isa_bits, and we only support 64bit architectures in OBS
+%if %{with obs}
+%{!?__isa_bits: %global __isa_bits 64}
+%endif
+
 %bcond bzip2     1
 %bcond gnutls    1
 %bcond rust      %[ 0%{?__isa_bits} == 64 ]     # disabled on i686
@@ -34,12 +45,6 @@
 
 # Build docs on 64-bit architectures only
 %bcond docs      %[%{?__isa_bits} >= 64]
-
-# Build from git main
-%bcond upstream  0
-
-# Build with OBS-specific quirks
-%bcond obs       0
 
 # When bootstrap, libcryptsetup is disabled
 # but auto-features causes many options to be turned on
