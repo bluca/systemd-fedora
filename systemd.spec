@@ -9,6 +9,7 @@
 
 %bcond bzip2     1
 %bcond gnutls    1
+%bcond rust      %[ 0%{?__isa_bits} == 64 ]     # disabled on i686
 %bcond lz4       1
 %bcond xz        1
 %bcond zlib      1
@@ -167,11 +168,13 @@ Patch:          0001-core-create-userdb-root-directory-with-correct-label.patch
 %global want_bootloader 1
 %endif
 
-BuildRequires:  bindgen-cli
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  clang
+%if %{with rust}
+BuildRequires:  bindgen-cli
 BuildRequires:  rustc
+%endif
 BuildRequires:  coreutils
 BuildRequires:  rpmdevtools
 BuildRequires:  libmount-devel
@@ -848,6 +851,7 @@ main systemd package and is meant for use in exitrds.
 
 %define status %{shrink:
        '**'
+       rust=%{?with_rust}%{!?with_rust:0}
        bzip2=%{?with_bzip2}%{!?with_bzip2:0}
        gnutls=%{?with_gnutls}%{!?with_gnutls:0}
        lz4=%{?with_lz4}%{!?with_lz4:0}
@@ -939,6 +943,7 @@ CONFIGURE_OPTS=(
         -Dvmlinux-h-path="$VMLINUX_H_PATH"
         -Dapparmor=disabled
         -Dpolkit=enabled
+        -Drust=%[%{with rust}?"enabled":"disabled"]
         -Dxz=%[%{with xz}?"enabled":"disabled"]
         -Dzlib=%[%{with zlib}?"enabled":"disabled"]
         -Dbzip2=%[%{with bzip2}?"enabled":"disabled"]
