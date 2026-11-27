@@ -273,6 +273,7 @@ for file in files(buildroot):
                        quota|
                        pstore|
                        sleep|suspend|hibernate|
+                       systemd-keyring-setup|
                        systemd-tmpfiles-setup-dev|
                        network/98-default-mac-none.link|
                        network/99-default.link|
